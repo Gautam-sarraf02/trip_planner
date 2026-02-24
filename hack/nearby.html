@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Trip Planner | Nearby Places</title>
+
+
+    <!-- Yeh 4 lines check karo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 400px; border-radius: 10px; margin: 20px 0; }
+        .leaflet-container { z-index: 1; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-plane"></i> Plan</a>
+                <a href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                <a href="nearby.html" class="active"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+                <a href="trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+                <a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+                <a href="redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header">
+            <h1><i class="fas fa-map-marker-alt"></i> Nearby Places</h1>
+            <p>Discover places around you and add them to your trip plan</p>
+        </div>
+
+        <div class="location-prompt">
+            <div id="locationStatus">
+                <p><i class="fas fa-location-dot"></i> We need your location to show nearby places</p>
+                <button class="btn btn-primary" id="getLocationBtn">
+                    <i class="fas fa-location-crosshairs"></i> Share Location
+                </button>
+            </div>
+            <div id="locationInfo" style="display: none;">
+                <p><i class="fas fa-check-circle"></i> Location detected: 
+                   <span id="currentLocation"></span>
+                   <button class="btn btn-small" id="refreshLocation">
+                       <i class="fas fa-sync-alt"></i> Refresh
+                   </button>
+                </p>
+            </div>
+        </div>
+
+        <div class="map-card">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.5083351684716!2d77.03950119678956!3d30.251094299999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fad32856f0c3d%3A0xe911048d452002a4!2sMM%20Engineering%20College%20Block%201%2C%20MMU!5e0!3m2!1sen!2sin!4v1771924068629!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+         </div>
+
+        <!-- <div class ="map-card">
+            <h1><frameset>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.5173590263753!2d77.04677047577734!3d30.250837074820364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fadcb124442b1%3A0x14d34cf8c0ea25c9!2sMmdu%20admin%20block!5e0!3m2!1sen!2sin!4v1771922870582!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </frameset></h1>
+            </frameset>  
+        </div> -->
+
+        <div class="section-header">
+            <h3><i class="fas fa-list"></i> Nearby Places</h3>
+            <div class="filter">
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="tourist">Tourist Spots</option>
+                    <option value="restaurant">Restaurants</option>
+                    <option value="hotel">Hotels</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="placesList" class="places-list">
+            <div class="empty-state">
+                <i class="fas fa-map-pin fa-3x"></i>
+                <p>Enable location to see nearby places</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h4><i class="fas fa-info-circle"></i> How to Add Places</h4>
+            <p>Click "Add to Today Plan" to include a place in your current day's itinerary. 
+               The place will be added to the appropriate time slot based on its type.</p>
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/nearby.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter - Student Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .converter-box {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .currency-row {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        
+        .currency-row select {
+            width: 120px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .currency-row input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+        
+        .swap-btn {
+            width: 50px;
+            height: 50px;
+            background: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 10px auto;
+            display: block;
+        }
+        
+        .convert-btn {
+            width: 100%;
+            padding: 15px;
+            background: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .result-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #4361ee;
+        }
+        
+        .rate-info {
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <!-- Same navbar as before -->
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+            </a>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-plane"></i> Plan</a>
+                <a href="../itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                <a href="../nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+                <a href="../trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+                <a href="../wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+                <a href="../redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle active"><i class="fas fa-coins"></i> Finance</a>
+                    <div class="dropdown-menu">
+                        <a href="expense-tracker.html">Expense Tracker</a>
+                        <a href="split-expenses.html">Split Expenses</a>
+                        <a href="savings-tips.html">Savings Tips</a>
+                        <a href="currency-converter.html" class="active">Currency Converter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+        <div style="text-align: center; margin: 30px 0;">
+            <h1><i class="fas fa-exchange-alt"></i> Currency Converter</h1>
+            <p>Convert currencies for your international trip</p>
+        </div>
+
+        <div class="converter-box">
+            <!-- From Currency -->
+            <div class="currency-row">
+                <select id="fromCurrency">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="AUD">AUD (A$)</option>
+                    <option value="CAD">CAD (C$)</option>
+                    <option value="CFH">CFH (Fr)</option>
+                    <option value="CNY">CNY (¥)</option>
+                    <option value="NPR">NPR (रू)</option>
+                    <option value="LKR">LKR (රු)</option>
+                    <option value="THB">THB (฿)</option>
+                    <option value="SGD">SGD (S$)</option>
+                    <option value="MYR">MYR (RM)</option>
+                </select>
+                <input type="number" id="fromAmount" value="100" min="0" step="0.01">
+            </div>
+
+            <!-- Swap Button -->
+            <button class="swap-btn" onclick="swapCurrencies()">
+                <i class="fas fa-exchange-alt"></i>
+            </button>
+
+            <!-- To Currency -->
+            <div class="currency-row">
+                <select id="toCurrency">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="AUD">AUD (A$)</option>
+                    <option value="CAD">CAD (C$)</option>
+                    <option value="CFH">CFH (Fr)</option>
+                    <option value="CNY">CNY (¥)</option>
+                    <option value="NPR">NPR (रू)</option>
+                    <option value="LKR">LKR (රු)</option>
+                    <option value="THB">THB (฿)</option>
+                    <option value="SGD">SGD (S$)</option>
+                    <option value="MYR">MYR (RM)</option>
+
+                </select>
+                <input type="number" id="toAmount" value="" readonly placeholder="Converted amount">
+            </div>
+
+            <!-- Convert Button -->
+            <button class="convert-btn" onclick="convertCurrency()">
+                <i class="fas fa-sync-alt"></i> CONVERT NOW
+            </button>
+
+            <!-- Result Box -->
+            <div class="result-box">
+                <div style="font-size: 14px; color: #666;">Converted Amount</div>
+                <div class="result-number" id="result">$1.20</div>
+                <div class="rate-info" id="rateInfo">1 INR = 0.012 USD</div>
+            </div>
+        </div>
+
+        <!-- Popular Conversions -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 30px;">
+            <div onclick="quickConvert('USD')" style="background: white; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <strong>🇺🇸 USD</strong>
+                <div>$1 = ₹83.33</div>
+            </div>
+            <div onclick="quickConvert('EUR')" style="background: white; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <strong>🇪🇺 EUR</strong>
+                <div>€1 = ₹90.91</div>
+            </div>
+            <div onclick="quickConvert('GBP')" style="background: white; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <strong>🇬🇧 GBP</strong>
+                <div>£1 = ₹105.26</div>
+            </div>
+            <div onclick="quickConvert('THB')" style="background: white; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <strong>🇹🇭 THB</strong>
+                <div>฿1 = ₹2.27</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Exchange rates (1 INR = X currency)
+        const rates = {
+        INR: 1,
+        USD: 0.012,     // 1 INR = 0.012 USD
+        EUR: 0.011,     // 1 INR = 0.011 EUR
+        GBP: 0.0095,    // 1 INR = 0.0095 GBP
+        JPY: 1.80,      // 1 INR = 1.80 JPY
+        AUD: 0.018,     // 1 INR = 0.018 AUD
+        CAD: 0.016,     // 1 INR = 0.016 CAD
+        CHF: 0.011,     // 1 INR = 0.011 CHF
+        CNY: 0.086,     // 1 INR = 0.086 CNY
+        NPR: 1.60,      // 1 INR = 1.60 NPR
+        LKR: 3.65,      // 1 INR = 3.65 LKR
+        THB: 0.44,      // 1 INR = 0.44 THB
+        SGD: 0.016,     // 1 INR = 0.016 SGD
+        MYR: 0.056      // 1 INR = 0.056 MYR
+};
+
+        // Currency symbols
+        const symbols = {
+        INR: '₹',
+        USD: '$',
+        EUR: '€',
+        GBP: '£',
+        JPY: '¥',
+        AUD: 'A$',
+        CAD: 'C$',
+        CHF: 'Fr',
+        CNY: '¥',
+        NPR: 'रू',
+        LKR: 'රු',
+        THB: '฿',
+        SGD: 'S$',
+        MYR: 'RM'
+};
+
+        // Main convert function
+        function convertCurrency() {
+            console.log("Converting...");
+            
+            // Get values
+            const fromCurr = document.getElementById('fromCurrency').value;
+            const toCurr = document.getElementById('toCurrency').value;
+            const fromAmount = parseFloat(document.getElementById('fromAmount').value) || 0;
+            
+            if (fromAmount <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+            
+            // Convert to INR first
+            const inrAmount = fromCurr === 'INR' ? fromAmount : fromAmount / rates[fromCurr];
+            
+            // Convert to target currency
+            const toAmount = toCurr === 'INR' ? inrAmount : inrAmount * rates[toCurr];
+            
+            // Round to 2 decimals
+            const rounded = Math.round(toAmount * 100) / 100;
+            
+            // Update result
+            document.getElementById('toAmount').value = rounded.toFixed(2);
+            document.getElementById('result').innerHTML = symbols[toCurr] + rounded.toFixed(2);
+            
+            // Update rate info
+            const rate = (rates[toCurr] / rates[fromCurr]).toFixed(4);
+            document.getElementById('rateInfo').innerHTML = `1 ${fromCurr} = ${rate} ${toCurr}`;
+            
+            console.log(`Result: ${fromAmount} ${fromCurr} = ${rounded} ${toCurr}`);
+        }
+
+        // Swap currencies
+        function swapCurrencies() {
+            const fromSelect = document.getElementById('fromCurrency');
+            const toSelect = document.getElementById('toCurrency');
+            const fromAmount = document.getElementById('fromAmount');
+            
+            // Swap values
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            
+            // Convert again
+            convertCurrency();
+        }
+
+        // Quick convert to popular currency
+        function quickConvert(currency) {
+            document.getElementById('toCurrency').value = currency;
+            convertCurrency();
+        }
+
+        // Auto convert when input changes
+        document.getElementById('fromAmount').addEventListener('input', convertCurrency);
+        document.getElementById('fromCurrency').addEventListener('change', convertCurrency);
+        document.getElementById('toCurrency').addEventListener('change', convertCurrency);
+
+        // Initial conversion
+        window.onload = function() {
+            setTimeout(convertCurrency, 100);
+        };
+    </script>
+</body>
+</html>

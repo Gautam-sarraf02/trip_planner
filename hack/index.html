@@ -1,0 +1,155 @@
+
+<!-- Trip Planner Form -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Trip Planner | Plan Your Trip</title>
+
+    <!-- Yeh 4 lines check karo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+        </a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-plane"></i> Plan</a>
+            <a href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+            <a href="nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+            <a href="trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+            <a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+            <a href="redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+            <!-- NEW FINANCE DROPDOWN -->
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="finance/expense-tracker.html"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                    <a href="finance/split-expenses.html"><i class="fas fa-users"></i> Split Expenses</a>
+                    <a href="finance/savings-tips.html"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                    <a href="finance/currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                </div>
+            </div>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="header">
+            <h1><i class="fas fa-compass"></i> Plan Your Student Trip</h1>
+            <p>Create a budget-friendly itinerary tailored to your preferences</p>
+        </div>
+
+        <div class="card">
+            <form id="tripForm">
+                <div class="form-group">
+                    <label for="city"><i class="fas fa-city"></i> Destination City</label>
+                    <select id="city" name="city" required>
+                        <option value="">Select a city</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Manali">Manali</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget"><i class="fas fa-rupee-sign"></i> Total Budget (INR)</label>
+                    <input type="number" id="budget" name="budget" min="1000" max="50000" step="500" 
+                           value="5000" required>
+                    <div class="hint">Suggested: ₹5000-₹20000 for student trips</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="days"><i class="fas fa-calendar-alt"></i> Number of Days</label>
+                    <input type="number" id="days" name="days" min="1" max="10" value="3" required>
+                    <div class="hint">1-10 days recommended</div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-heart"></i> Travel Preferences</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox">
+                            <input type="checkbox" name="preferences" value="food" checked>
+                            <span class="checkmark"></span>
+                            <i class="fas fa-utensils"></i> Food & Dining
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" name="preferences" value="adventure">
+                            <span class="checkmark"></span>
+                            <i class="fas fa-hiking"></i> Adventure
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" name="preferences" value="nature" checked>
+                            <span class="checkmark"></span>
+                            <i class="fas fa-tree"></i> Nature
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" name="preferences" value="shopping">
+                            <span class="checkmark"></span>
+                            <i class="fas fa-shopping-bag"></i> Shopping
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" name="preferences" value="history">
+                            <span class="checkmark"></span>
+                            <i class="fas fa-landmark"></i> History & Culture
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Generate Itinerary
+                    </button>
+                    <button type="button" id="loadDemo" class="btn btn-secondary">
+                        <i class="fas fa-rocket"></i> Load Demo
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Enter your trip details and preferences</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Get a personalized itinerary with budget breakdown</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Check in at locations to earn reward points</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>Redeem points for coupons at partner stores</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/planner.js"></script>
+</body>
+</html>

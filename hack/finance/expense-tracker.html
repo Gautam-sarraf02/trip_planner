@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Student Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .expense-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .add-expense-form {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .expense-list {
+            margin-top: 30px;
+        }
+        
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+        
+        .expense-item .category {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .expense-item .amount {
+            font-weight: 700;
+        }
+        
+        .expense-item .delete-btn {
+            color: var(--danger);
+            cursor: pointer;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-item .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .summary-item .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+            </a>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-plane"></i> Plan</a>
+                <a href="../itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                <a href="../nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+                <a href="../trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+                <a href="../wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+                <a href="../redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle active"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="expense-tracker.html" class="active"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                        <a href="split-expenses.html"><i class="fas fa-users"></i> Split Expenses</a>
+                        <a href="savings-tips.html"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                        <a href="currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="expense-container">
+        <div class="finance-header">
+            <h1><i class="fas fa-chart-line"></i> Expense Tracker</h1>
+            <p>Track your daily expenses and stay within budget</p>
+        </div>
+
+        <div id="noTripWarning" class="empty-state" style="display: none;">
+            <i class="fas fa-suitcase-rolling fa-3x"></i>
+            <h2>No Active Trip</h2>
+            <p>Create a trip plan first to start tracking expenses</p>
+            <a href="../index.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create Trip Plan
+            </a>
+        </div>
+
+        <div id="expenseContent">
+            <!-- Trip Summary -->
+            <div class="summary-card">
+                <h3><i class="fas fa-info-circle"></i> Trip Summary</h3>
+                <div id="tripSummary"></div>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="label">Total Budget</div>
+                        <div class="value" id="totalBudget">₹0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">Spent So Far</div>
+                        <div class="value" id="totalSpent">₹0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">Remaining</div>
+                        <div class="value" id="remainingBudget">₹0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">Days Left</div>
+                        <div class="value" id="daysLeft">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Budget Progress -->
+            <div class="expense-card">
+                <h3><i class="fas fa-calendar-day"></i> Today's Budget</h3>
+                <div class="expense-progress">
+                    <div class="progress-label">
+                        <span>Spent: ₹<span id="todaySpent">0</span></span>
+                        <span>Limit: ₹<span id="todayLimit">0</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="expenseProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="expense-categories">
+                    <div class="category">
+                        <span><i class="fas fa-utensils"></i> Food</span>
+                        <span>₹<span id="foodSpent">0</span>/₹<span id="foodLimit">0</span></span>
+                    </div>
+                    <div class="category">
+                        <span><i class="fas fa-car"></i> Transport</span>
+                        <span>₹<span id="transportSpent">0</span>/₹<span id="transportLimit">0</span></span>
+                    </div>
+                    <div class="category">
+                        <span><i class="fas fa-ticket-alt"></i> Activities</span>
+                        <span>₹<span id="activitiesSpent">0</span>/₹<span id="activitiesLimit">0</span></span>
+                    </div>
+                    <div class="category">
+                        <span><i class="fas fa-shopping-bag"></i> Shopping</span>
+                        <span>₹<span id="shoppingSpent">0</span>/₹<span id="shoppingLimit">0</span></span>
+                    </div>
+                    <div class="category">
+                        <span><i class="fas fa-bed"></i> Accommodation</span>
+                        <span>₹<span id="accommodationSpent">0</span>/₹<span id="accommodationLimit">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="add-expense-form">
+                <h3><i class="fas fa-plus-circle"></i> Add Expense</h3>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="expenseCategory">
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transport</option>
+                        <option value="activities">Activities</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="accommodation">Accommodation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="expenseAmount" placeholder="Enter amount" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expenseDescription" placeholder="e.g., Lunch at cafe">
+                </div>
+                <button class="btn btn-primary" onclick="addExpense()">
+                    <i class="fas fa-save"></i> Save Expense
+                </button>
+            </div>
+
+            <!-- Expense History -->
+            <div class="expense-list">
+                <h3><i class="fas fa-history"></i> Expense History</h3>
+                <div id="expensesContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/finance/expense-tracker.js"></script>
+</body>
+</html>

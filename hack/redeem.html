@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Trip Planner | Redeem Coupons</title>
+
+
+    <!-- Yeh 4 lines check karo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 300px; border-radius: 10px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+        </a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-plane"></i> Plan</a>
+            <a href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+            <a href="nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+            <a href="trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+            <a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+            <a href="redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+            <!-- NEW FINANCE DROPDOWN -->
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="finance/expense-tracker.html"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                    <a href="finance/split-expenses.html"><i class="fas fa-users"></i> Split Expenses</a>
+                    <a href="finance/savings-tips.html"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                    <a href="finance/currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                </div>
+            </div>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+    <main class="container">
+        <div class="header">
+            <h1><i class="fas fa-ticket-alt"></i> Redeem Coupons</h1>
+            <p>Find nearby partner stores and redeem your coupons</p>
+        </div>
+
+        <div class="location-prompt">
+            <div id="locationStatus">
+                <p><i class="fas fa-store"></i> We need your location to show nearby stores</p>
+                <button class="btn btn-primary" id="getLocationBtn">
+                    <i class="fas fa-location-crosshairs"></i> Share Location
+                </button>
+            </div>
+            <div id="locationInfo" style="display: none;">
+                <p><i class="fas fa-check-circle"></i> Location detected</p>
+            </div>
+        </div>
+
+        <div id="noCoupons" class="empty-state" style="display: none;">
+            <i class="fas fa-ticket-alt fa-3x"></i>
+            <h2>No Active Coupons</h2>
+            <p>You don't have any coupons to redeem. Earn points by checking in at locations!</p>
+            <a href="wallet.html" class="btn btn-primary">
+                <i class="fas fa-wallet"></i> View Wallet
+            </a>
+        </div>
+
+        <div id="redeemContent" style="display: none;">
+            <div class="redeem-grid">
+                <div class="coupons-section">
+                    <h3><i class="fas fa-ticket-alt"></i> Available Coupons</h3>
+                    <div id="availableCoupons" class="coupons-list">
+                        <!-- Coupons will be populated -->
+                    </div>
+                </div>
+
+                <div class="stores-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Nearby Stores</h3>
+                    <div id="map"></div>
+                    <div id="storesList" class="stores-list">
+                        <!-- Stores will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="redeem-instructions">
+                <h4><i class="fas fa-info-circle"></i> How to Redeem</h4>
+                <ol>
+                    <li>Select a coupon from your available coupons</li>
+                    <li>Choose a nearby partner store from the list</li>
+                    <li>Click "Redeem at This Store" to use your coupon</li>
+                    <li>Show the coupon code to the store staff</li>
+                </ol>
+                <p class="note"><i class="fas fa-exclamation-triangle"></i> Note: Coupons can only be used once and expire 30 days after unlocking.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/redeem.js"></script>
+</body>
+</html>

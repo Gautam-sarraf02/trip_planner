@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Tips - Student Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tips-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .forecast-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .forecast-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .forecast-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .forecast-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .saving-tip-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--warning);
+        }
+        
+        .saving-tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--warning) 0%, #f8961e 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .savings-amount {
+            color: var(--success);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .implement-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .implement-btn:hover {
+            background: #3ab3d4;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+            </a>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-plane"></i> Plan</a>
+                <a href="../itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                <a href="../nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+                <a href="../trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+                <a href="../wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+                <a href="../redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle active"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="expense-tracker.html"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                        <a href="split-expenses.html"><i class="fas fa-users"></i> Split Expenses</a>
+                        <a href="savings-tips.html" class="active"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                        <a href="currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="tips-container">
+        <div class="finance-header">
+            <h1><i class="fas fa-lightbulb"></i> Budget Forecast & Savings Tips</h1>
+            <p>Smart ways to save money on your trip</p>
+        </div>
+
+        <div id="noTripWarning" class="empty-state" style="display: none;">
+            <i class="fas fa-suitcase-rolling fa-3x"></i>
+            <h2>No Active Trip</h2>
+            <p>Create a trip plan first to get personalized savings tips</p>
+            <a href="../index.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create Trip Plan
+            </a>
+        </div>
+
+        <div id="tipsContent">
+            <!-- Budget Forecast -->
+            <div class="forecast-card">
+                <h2><i class="fas fa-chart-line"></i> Budget Forecast</h2>
+                <div class="forecast-grid">
+                    <div class="forecast-item">
+                        <div class="forecast-label">Current Spend</div>
+                        <div class="forecast-value" id="currentSpend">₹0</div>
+                        <div class="forecast-label">of ₹<span id="totalBudget">0</span></div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-label">Projected Total</div>
+                        <div class="forecast-value" id="projectedTotal">₹0</div>
+                        <div class="forecast-label">at current rate</div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-label">Potential Savings</div>
+                        <div

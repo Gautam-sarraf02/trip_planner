@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Trip Planner | Your Itinerary</title>
+
+
+    <!-- Yeh 4 lines check karo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+        </a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-plane"></i> Plan</a>
+            <a href="itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+            <a href="nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+            <a href="trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+            <a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+            <a href="redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+            <!-- NEW FINANCE DROPDOWN -->
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="finance/expense-tracker.html"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                    <a href="finance/split-expenses.html"><i class="fas fa-users"></i> Split Expenses</a>
+                    <a href="finance/savings-tips.html"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                    <a href="finance/currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                </div>
+            </div>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+    <main class="container">
+        <div id="noItinerary" class="empty-state">
+            <i class="fas fa-route fa-3x"></i>
+            <h2>No Itinerary Found</h2>
+            <p>You haven't created a trip plan yet. Start by planning your trip!</p>
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create Trip Plan
+            </a>
+        </div>
+
+        <div id="itineraryContent" style="display: none;">
+            <div class="header">
+                <h1><i class="fas fa-calendar-alt"></i> Your Trip Itinerary</h1>
+                <div class="trip-summary">
+                    <span class="badge"><i class="fas fa-city"></i> <span id="summaryCity"></span></span>
+                    <span class="badge"><i class="fas fa-rupee-sign"></i> <span id="summaryBudget"></span></span>
+                    <span class="badge"><i class="fas fa-calendar"></i> <span id="summaryDays"></span> Days</span>
+                </div>
+            </div>
+
+            <div class="budget-breakdown">
+                <h3><i class="fas fa-chart-pie"></i> Budget Breakdown</h3>
+                <div class="breakdown-grid">
+                    <div class="breakdown-item">
+                        <div class="label">Accommodation</div>
+                        <div class="value">40%</div>
+                        <div class="amount" id="budgetStay"></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="label">Food & Dining</div>
+                        <div class="value">25%</div>
+                        <div class="amount" id="budgetFood"></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="label">Transport</div>
+                        <div class="value">20%</div>
+                        <div class="amount" id="budgetTransport"></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="label">Activities</div>
+                        <div class="value">10%</div>
+                        <div class="amount" id="budgetActivities"></div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="label">Buffer</div>
+                        <div class="value">5%</div>
+                        <div class="amount" id="budgetBuffer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="daysContainer" class="days-container"></div>
+
+            <div class="actions">
+                <a href="trip.html" class="btn btn-success btn-lg" id="startTripBtn">
+                    <i class="fas fa-play-circle"></i> Start Trip
+                </a>
+                <button class="btn btn-secondary" id="saveItineraryBtn">
+                    <i class="fas fa-download"></i> Save Itinerary
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/itinerary.js"></script>
+</body>
+</html>

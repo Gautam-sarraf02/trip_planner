@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Expenses - Student Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .split-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .friends-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .friend-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .friend-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .friend-list {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .friend-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .friend-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .friend-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .friend-name {
+            font-weight: 600;
+        }
+        
+        .friend-balance {
+            font-weight: 700;
+        }
+        
+        .balance-positive {
+            color: var(--success);
+        }
+        
+        .balance-negative {
+            color: var(--danger);
+        }
+        
+        .expense-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .expense-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .expense-form input,
+        .expense-form select {
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+        
+        .expense-details {
+            flex: 1;
+        }
+        
+        .expense-payer {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .expense-split {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .expense-amount {
+            font-weight: 700;
+            margin-right: 15px;
+        }
+        
+        .settlement-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .settlement-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .settlement-arrow {
+            color: var(--warning);
+            margin: 0 10px;
+        }
+        
+        .pay-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <i class="fas fa-map-marked-alt"></i> Student Trip Planner
+            </a>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-plane"></i> Plan</a>
+                <a href="../itinerary.html"><i class="fas fa-route"></i> Itinerary</a>
+                <a href="../nearby.html"><i class="fas fa-map-marker-alt"></i> Nearby</a>
+                <a href="../trip.html"><i class="fas fa-suitcase-rolling"></i> Trip</a>
+                <a href="../wallet.html"><i class="fas fa-wallet"></i> Wallet</a>
+                <a href="../redeem.html"><i class="fas fa-ticket-alt"></i> Redeem</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle active"><i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="expense-tracker.html"><i class="fas fa-chart-line"></i> Expense Tracker</a>
+                        <a href="split-expenses.html" class="active"><i class="fas fa-users"></i> Split Expenses</a>
+                        <a href="savings-tips.html"><i class="fas fa-lightbulb"></i> Savings Tips</a>
+                        <a href="currency-converter.html"><i class="fas fa-exchange-alt"></i> Currency Converter</a>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="split-container">
+        <div class="finance-header">
+            <h1><i class="fas fa-users"></i> Split Expenses with Friends</h1>
+            <p>Never fight over who paid what - split bills easily!</p>
+        </div>
+
+        <!-- Add Friends Section -->
+        <div class="friends-section">
+            <h3><i class="fas fa-user-plus"></i> Add Friends</h3>
+            <div class="friend-input">
+                <input type="text" id="friendName" placeholder="Enter friend's name">
+                <button class="btn btn-primary" onclick="addFriend()">
+                    <i class="fas fa-plus"></i> Add Friend
+                </button>
+            </div>
+            
+            <div class="friend-list" id="friendList">
+                <!-- Friends will be added here -->
+            </div>
+        </div>
+
+        <!-- Add Expense Section -->
+        <div class="expense-section">
+            <h3><i class="fas fa-receipt"></i> Add Expense</h3>
+            <div class="expense-form">
+                <input type="text" id="expenseDesc" placeholder="Description (e.g., Dinner)">
+                <input type="number" id="expenseAmount" placeholder="Amount (₹)" min="1">
+                <select id="expensePaidBy">
+                    <option value="">Paid by</option>
+                </select>
+                <button class="btn btn-primary" onclick="addExpense()">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            
+            <div id="splitOptions" style="margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="equalSplit" checked> Split equally among all friends
+                </label>
+            </div>
+
+            <div id="expenseList" class="expense-list">
+                <!-- Expenses will be added here -->
+            </div>
+        </div>
+
+        <!-- Settlement Section -->
+        <div class="settlement-section" id="settlementSection" style="display: none;">
+            <h3><i class="fas fa-hand-holding-usd"></i> Who Owes Whom</h3>
+            <div id="settlementList">
+                <!-- Settlements will be shown here -->
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/finance/split-expenses.js"></script>
+</body>
+</html>
